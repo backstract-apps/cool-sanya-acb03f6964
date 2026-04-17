@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: cool-sanya-acb03f6964-srv
+  namespace: apps-release
+spec:
+  selector:
+    app: cool-sanya-acb03f6964
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 7070
+  type: ClusterIP

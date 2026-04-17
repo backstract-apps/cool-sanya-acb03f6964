@@ -1,0 +1,24 @@
+kind: HTTPScaledObject
+apiVersion: http.keda.sh/v1alpha1
+metadata:
+  name: cool-sanya-acb03f6964-scaler
+  namespace: apps-release
+spec:
+  hosts:
+    - cc1fbde45ead-in-south-01.mayson.dev
+  pathPrefixes:
+    - /ap-southeast-2-backstractelb-737333-coll-b7d8954d2d5b4b9ab1af3f9c2813fd59/ # e.g. /infallible-naveen-... cool-sanya-acb03f6964/
+  scaleTargetRef:
+    name: cool-sanya-acb03f6964-depl
+    kind: Deployment
+    apiVersion: apps/v1
+    service: cool-sanya-acb03f6964-srv # e.g. coll-8a2a...-srv
+    port: 80
+  replicas:
+    min: 0
+    max: 10
+  scaledownPeriod: 1800 #inseconds
+  scalingMetric:
+    requestRate:
+      targetValue: 100
+      window: 1m
